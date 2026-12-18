@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DairyBook - Account Information</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        body {
+            background: #f8f4ec;
+            color: #3b2a1e;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #3b1f10;
+            color: white;
+            padding: 30px 18px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            color: #e6b84c;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .sidebar h3 {
+            font-size: 13px;
+            color: #d8c4ad;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #d69b20;
+            color: #3b1f10;
+        }
+
+        .nav-icon {
+            margin-right: 10px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            color: #3b1f10;
+            font-size: 28px;
+        }
+
+        .topbar p {
+            margin-top: 8px;
+            color: #786858;
+        }
+
+        .logout-btn {
+            background: #3b1f10;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #65402b;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 14px;
+            padding: 30px;
+            max-width: 850px;
+            box-shadow: 0 5px 18px rgba(59, 31, 16, 0.06);
+        }
+
+        .profile-heading {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 30px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #eee3d3;
+        }
+
+        .avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #f2dfb4;
+            color: #3b1f10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .profile-heading h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .profile-heading p {
+            color: #8b7867;
+            font-size: 14px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .detail {
+            background: #fcfaf6;
+            border: 1px solid #eee3d3;
+            border-radius: 9px;
+            padding: 17px;
+            min-width: 0;
+        }
+
+        .detail label {
+            display: block;
+            color: #8b7867;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .detail p {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            margin-top: 28px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #d69b20;
+            color: #3b1f10;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #c48b14;
+        }
+
+        #message {
+            margin-top: 20px;
+            color: #8b3b25;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .main {
+                padding: 22px 16px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">🥛 DairyBook</div>
+
+        <h3>Customer Menu</h3>
+
+        <a class="nav-link" href="/customer/dashboard">
+            <span class="nav-icon">⌂</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="/customer/transactions">
+            <span class="nav-icon">▤</span> My Transactions
+        </a>
+
+        <a class="nav-link active" href="/customer/account">
+            <span class="nav-icon">♙</span> Account Information
+        </a>
+
+        <a class="nav-link" href="/customer/dashboard#products">
+            <span class="nav-icon">◈</span> Products
+        </a>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1>Account Information</h1>
+                <p>View your registered personal details.</p>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <section class="profile-card">
+            <div class="profile-heading">
+                <div class="avatar" id="avatar">C</div>
+                <div>
+                    <h2 id="profileName">Loading...</h2>
+                    <p>DairyBook Customer Account</p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail">
+                    <label>Full Name</label>
+                    <p id="name">Loading...</p>
+                </div>
+
+                <div class="detail">
+                    <label>Email Address</label>
+                    <p id="email">Loading...</p>
+                </div>
+
+                <div class="detail">
+                    <label>Mobile Number</label>
+                    <p id="phone">Loading...</p>
+                </div>
+
+                <div class="detail">
+                    <label>Residential Address</label>
+                    <p id="address">Loading...</p>
+                </div>
+            </div>
+
+            <p id="message" role="status"></p>
+
+            <div class="actions">
+                <a href="/customer/dashboard" class="back-btn">
+                    ← Back to Dashboard
+                </a>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    const token = sessionStorage.getItem("milkbook_customer_token");
+
+    function showMessage(message) {
+        document.getElementById("message").textContent = message;
+    }
+
+    async function loadAccount() {
+        if (!token) {
+            window.location.href = "/customer/login";
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/customer/me", {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                sessionStorage.removeItem("milkbook_customer_token");
+                window.location.href = "/customer/login";
+                return;
+            }
+
+            const customer = data.customer || data;
+
+            const name = customer.name || "Not provided";
+            document.getElementById("profileName").textContent = name;
+            document.getElementById("name").textContent = name;
+            document.getElementById("email").textContent =
+                customer.email || "Not provided";
+            document.getElementById("phone").textContent =
+                customer.phone || "Not provided";
+            document.getElementById("address").textContent =
+                customer.address || "Not provided";
+
+            document.getElementById("avatar").textContent =
+                name.charAt(0).toUpperCase();
+
+        } catch (error) {
+            showMessage("Unable to load account information. Please try again.");
+        }
+    }
+
+    async function logout() {
+        try {
+            if (token) {
+                await fetch("/api/customer/logout", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+            }
+        } catch (error) {
+            console.error("Logout request failed:", error);
+        }
+
+        sessionStorage.removeItem("milkbook_customer_token");
+        window.location.href = "/";
+    }
+
+    loadAccount();
+</script>
+</body>
+</html>

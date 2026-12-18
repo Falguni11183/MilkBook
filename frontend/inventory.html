@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>
+        DairyBook - Inventory
+    </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            background: #f8f4ec;
+
+            color: #3b2a1e;
+
+            min-height: 100vh;
+
+        }
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+
+            top: 0;
+
+            width: 220px;
+
+            height: 100vh;
+
+            background: #3b1f10;
+
+            color: white;
+
+            padding: 20px 14px;
+
+        }
+        .brand {
+
+            padding:
+                5px
+                8px
+                25px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+        .brand-name {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            color: #e6b23c;
+
+            letter-spacing: 1px;
+
+        }
+        .brand-subtitle {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            color: #cbb9aa;
+
+            margin-top: 3px;
+
+        }
+        .menu-title {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 9px;
+
+            color: #927e70;
+
+            letter-spacing: 1.5px;
+
+            margin:
+                22px
+                8px
+                8px;
+
+            text-transform: uppercase;
+
+        }
+        .menu-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding:
+                11px
+                12px;
+
+            margin: 4px 0;
+
+            border-radius: 8px;
+
+            color: #d7c9be;
+
+            text-decoration: none;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+        }
+        .menu-item:hover {
+
+            background: #4b2a19;
+
+            color: white;
+
+        }
+        .menu-item.active {
+
+            background: #d69b20;
+
+            color: white;
+
+            font-weight: bold;
+
+        }
+
+        .main {
+
+            margin-left: 220px;
+
+            padding: 30px;
+
+            min-height: 100vh;
+
+        }
+        .header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .header h1 {
+
+            font-size: 27px;
+
+            color: #3d2a1e;
+
+        }
+
+
+        .header p {
+
+            font-family: Arial, sans-serif;
+
+            color: #918174;
+
+            font-size: 11px;
+
+            margin-top: 5px;
+
+        }
+
+
+        .add-btn {
+
+            background: #d49b25;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 7px;
+
+            padding:
+                11px
+                18px;
+
+            cursor: pointer;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 12px;
+
+        }
+
+
+        .add-btn:hover {
+
+            background: #b98217;
+
+        }
+        .summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .summary-card {
+
+            background: white;
+
+            border:
+                1px solid
+                #eadfce;
+
+            border-radius: 10px;
+
+            padding: 18px;
+
+        }
+
+
+        .summary-title {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 9px;
+
+            color: #8b7969;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .summary-value {
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            margin-top: 8px;
+
+            color: #3b2a1e;
+
+        }
+        .form-box {
+
+            background: white;
+
+            border:
+                1px solid
+                #eadfce;
+
+            border-radius: 11px;
+
+            padding: 22px;
+
+            margin-bottom: 20px;
+
+            display: none;
+
+        }
+
+
+        .form-box.show {
+
+            display: block;
+
+        }
+
+
+        .form-box h2 {
+
+            font-size: 17px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            color: #6f5e50;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .form-group input,
+
+        .form-group select {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border:
+                1px solid
+                #ded1c2;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 11px;
+
+        }
+
+
+        .form-group input:focus,
+
+        .form-group select:focus {
+
+            border-color:
+                #d49b25;
+
+        }
+
+
+        .form-actions {
+
+            margin-top: 18px;
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+
+        .save-btn {
+
+            background: #3b1f10;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            padding:
+                10px
+                20px;
+
+            cursor: pointer;
+
+        }
+
+
+        .cancel-btn {
+
+            background: #eee5d9;
+
+            color: #49372b;
+
+            border: none;
+
+            border-radius: 6px;
+
+            padding:
+                10px
+                20px;
+
+            cursor: pointer;
+
+        }
+        .search-box {
+
+            background: white;
+
+            padding: 15px;
+
+            border:
+                1px solid
+                #eadfce;
+
+            border-radius:
+                11px
+                11px
+                0
+                0;
+
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            padding:
+                10px
+                12px;
+
+            border:
+                1px solid
+                #ded1c2;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table-box {
+
+            background: white;
+
+            border:
+                1px solid
+                #eadfce;
+
+            border-top: none;
+
+            border-radius:
+                0
+                0
+                11px
+                11px;
+
+            overflow-x: auto;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse:
+                collapse;
+
+        }
+
+
+        th {
+
+            background:
+                #f5e8cf;
+
+            padding: 12px;
+
+            text-align: left;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 9px;
+
+            color: #806b55;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        td {
+
+            padding:
+                13px
+                12px;
+
+            border-bottom:
+                1px solid
+                #eee4d7;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 11px;
+
+        }
+
+
+        .product-name {
+
+            font-weight: bold;
+
+            color: #4b3425;
+
+        }
+
+
+        .stock-value {
+
+            font-weight: bold;
+
+        }
+
+
+        .status {
+
+            display: inline-block;
+
+            padding:
+                4px
+                9px;
+
+            border-radius: 15px;
+
+            font-size: 8px;
+
+        }
+
+
+        .in-stock {
+
+            background: #d7f5e6;
+
+            color: #248153;
+
+        }
+
+
+        .low-stock {
+
+            background: #fff0bc;
+
+            color: #a77b00;
+
+        }
+
+
+        .out-stock {
+
+            background: #fbe0df;
+
+            color: #c43e3e;
+
+        }
+
+
+        .action-btn {
+
+            border: none;
+
+            padding:
+                6px
+                9px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 9px;
+
+            margin-right: 3px;
+
+        }
+
+
+        .add-stock {
+
+            background: #d7f5e6;
+
+            color: #248153;
+
+        }
+
+
+        .reduce-stock {
+
+            background: #fff0bc;
+
+            color: #a77b00;
+
+        }
+
+
+        .delete-btn {
+
+            background: #fbe0df;
+
+            color: #c43e3e;
+
+        }
+
+
+        .empty {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #9a897a;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 11px;
+
+        }
+
+
+        @media(max-width: 1000px) {
+
+            .summary {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .form-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media(max-width: 700px) {
+
+            .sidebar {
+
+                width: 70px;
+
+            }
+
+
+            .brand-name,
+
+            .brand-subtitle,
+
+            .menu-title,
+
+            .profile-info {
+
+                display: none;
+
+            }
+
+
+            .menu-item span:last-child {
+
+                display: none;
+
+            }
+
+
+            .main {
+
+                margin-left: 70px;
+
+            }
+
+
+            .summary,
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-name">
+                🥛 DAIRYBOOK
+            </div>
+
+            <div class="brand-subtitle">
+                DAIRY MANAGEMENT
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+
+        <a
+            href="/index"
+            class="menu-item"
+        >
+
+            <span>📊</span>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <div class="menu-title">
+            OPERATIONS
+        </div>
+
+
+        <a
+            href="/customers"
+            class="menu-item"
+        >
+
+            <span>👥</span>
+
+            <span>Customers</span>
+
+        </a>
+
+
+        <a
+            href="/products"
+            class="menu-item"
+        >
+
+            <span>🥛</span>
+
+            <span>Products</span>
+
+        </a>
+
+
+        <a
+            href="/inventory"
+            class="menu-item active"
+        >
+
+            <span>📦</span>
+
+            <span>Inventory</span>
+
+        </a>
+
+
+        <a
+            href="/billing"
+            class="menu-item"
+        >
+
+            <span>🧾</span>
+
+            <span>Billing</span>
+
+        </a>
+
+
+        <div class="menu-title">
+            ANALYTICS
+        </div>
+
+
+        <a
+            href="/analytics"
+            class="menu-item"
+        >
+
+            <span>📈</span>
+
+            <span>Analytics</span>
+
+        </a>
+
+
+        <a
+            href="/transactions"
+            class="menu-item"
+        >
+
+            <span>💰</span>
+
+            <span>Transactions</span>
+
+        </a>
+
+
+    </aside>
+    <main class="main">
+        <div class="header">
+
+            <div>
+
+                <h1>
+                    Inventory
+                </h1>
+
+                <p>
+                    Manage your dairy stock and inventory levels.
+                </p>
+
+            </div>
+
+
+            <button
+                class="add-btn"
+                onclick="showForm()"
+            >
+
+                + Add Inventory
+
+            </button>
+
+        </div>
+
+        <div class="summary">
+
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Total Products
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="totalProducts"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    In Stock
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="inStock"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Low Stock
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="lowStock"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Out of Stock
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="outStock"
+                >
+                    0
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <div
+            class="form-box"
+            id="inventoryForm"
+        >
+
+
+            <h2>
+                Add Inventory
+            </h2>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Product *
+                    </label>
+
+                    <select id="product">
+
+                        <option value="">
+                            Select Product
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Category
+                    </label>
+
+                    <input
+                        type="text"
+                        id="category"
+                        readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Unit
+                    </label>
+
+                    <input
+                        type="text"
+                        id="unit"
+                        readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Opening Stock *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="openingStock"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter opening stock"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Current Stock
+                    </label>
+
+                    <input
+                        type="number"
+                        id="currentStock"
+                        min="0"
+                        step="0.01"
+                        placeholder="Same as opening stock"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Minimum Stock Level *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="minimumStock"
+                        min="0"
+                        step="0.01"
+                        placeholder="Alert level"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Purchase Price
+                    </label>
+
+                    <input
+                        type="number"
+                        id="purchasePrice"
+                        readonly
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Selling Price
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sellingPrice"
+                        readonly
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <div class="form-actions">
+
+
+                <button
+                    class="save-btn"
+                    onclick="saveInventory()"
+                >
+
+                    Save Inventory
+
+                </button>
+
+
+                <button
+                    class="cancel-btn"
+                    onclick="hideForm()"
+                >
+
+                    Cancel
+
+                </button>
+            </div>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search inventory by product or category..."
+                onkeyup="searchInventory()"
+            >
+
+        </div>
+        <div class="table-box">
+            <table>
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Unit
+                        </th>
+
+                        <th>
+                            Current Stock
+                        </th>
+
+                        <th>
+                            Minimum Level
+                        </th>
+
+                        <th>
+                            Stock Value
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="inventoryTable"
+                >
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty"
+                        >
+
+                            Loading inventory...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        let products = [];
+        let inventory = [];
+        function showForm() {
+
+            document
+                .getElementById(
+                    "inventoryForm"
+                )
+                .classList.add("show");
+
+
+            loadProducts();
+
+        }
+        function hideForm() {
+
+            document
+                .getElementById(
+                    "inventoryForm"
+                )
+                .classList.remove("show");
+
+        }
+
+        async function loadProducts() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/products"
+                    );
+
+
+                products =
+                    await response.json();
+
+
+                const select =
+                    document.getElementById(
+                        "product"
+                    );
+
+
+                select.innerHTML = `
+
+                    <option value="">
+                        Select Product
+                    </option>
+
+                `;
+
+
+                products.forEach(
+                    product => {
+
+                        const option =
+                            document.createElement(
+                                "option"
+                            );
+
+
+                        option.value =
+                            product.name;
+
+
+                        option.textContent =
+                            product.name;
+
+
+                        select.appendChild(
+                            option
+                        );
+
+                    }
+                );
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+                alert(
+                    "Unable to load products."
+                );
+
+            }
+
+        }
+        document
+            .getElementById("product")
+            .addEventListener(
+                "change",
+                function () {
+
+
+                    const selectedProduct =
+                        products.find(
+
+                            product =>
+                                product.name ===
+                                this.value
+
+                        );
+
+
+                    if (!selectedProduct) {
+
+                        return;
+
+                    }
+
+
+                    document
+                        .getElementById(
+                            "category"
+                        )
+                        .value =
+                        selectedProduct.category
+                        || "";
+
+
+                    document
+                        .getElementById(
+                            "unit"
+                        )
+                        .value =
+                        selectedProduct.unit
+                        || "";
+
+
+                    document
+                        .getElementById(
+                            "purchasePrice"
+                        )
+                        .value =
+                        selectedProduct.purchase_price
+                        || 0;
+
+
+                    document
+                        .getElementById(
+                            "sellingPrice"
+                        )
+                        .value =
+                        selectedProduct.selling_price
+                        || 0;
+
+                }
+            );
+        document
+            .getElementById(
+                "openingStock"
+            )
+            .addEventListener(
+                "input",
+                function () {
+
+
+                    const currentStock =
+                        document
+                            .getElementById(
+                                "currentStock"
+                            );
+
+
+                    if (
+                        !currentStock.value
+                    ) {
+
+                        currentStock.value =
+                            this.value;
+
+                    }
+
+                }
+            );
+
+        async function saveInventory() {
+
+
+            const product =
+                document
+                    .getElementById(
+                        "product"
+                    )
+                    .value;
+
+
+            const category =
+                document
+                    .getElementById(
+                        "category"
+                    )
+                    .value;
+
+
+            const unit =
+                document
+                    .getElementById(
+                        "unit"
+                    )
+                    .value;
+
+
+            const openingStock =
+                document
+                    .getElementById(
+                        "openingStock"
+                    )
+                    .value;
+
+
+            const currentStock =
+                document
+                    .getElementById(
+                        "currentStock"
+                    )
+                    .value;
+
+
+            const minimumStock =
+                document
+                    .getElementById(
+                        "minimumStock"
+                    )
+                    .value;
+
+
+            const purchasePrice =
+                document
+                    .getElementById(
+                        "purchasePrice"
+                    )
+                    .value;
+
+
+            const sellingPrice =
+                document
+                    .getElementById(
+                        "sellingPrice"
+                    )
+                    .value;
+
+            if (!product) {
+
+                alert(
+                    "Please select a product."
+                );
+
+                return;
+
+            }
+
+
+            if (!openingStock) {
+
+                alert(
+                    "Please enter opening stock."
+                );
+
+                return;
+
+            }
+
+
+            if (!minimumStock) {
+
+                alert(
+                    "Please enter minimum stock level."
+                );
+
+                return;
+
+            }
+
+
+            const finalCurrentStock =
+                currentStock === ""
+                    ? openingStock
+                    : currentStock;
+
+            const data = {
+
+                product:
+                    product,
+
+                category:
+                    category,
+
+                unit:
+                    unit,
+
+                opening_stock:
+                    Number(
+                        openingStock
+                    ),
+
+                current_stock:
+                    Number(
+                        finalCurrentStock
+                    ),
+
+                minimum_stock:
+                    Number(
+                        minimumStock
+                    ),
+
+                purchase_price:
+                    Number(
+                        purchasePrice || 0
+                    ),
+
+                selling_price:
+                    Number(
+                        sellingPrice || 0
+                    )
+
+            };
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "/api/inventory",
+                        {
+
+                            method:
+                                "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    data
+                                )
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    alert(
+                        "Inventory added successfully!"
+                    );
+
+
+                    clearForm();
+
+
+                    hideForm();
+
+
+                    loadInventory();
+
+                }
+
+                else {
+
+                    alert(
+                        result.message
+                    );
+
+                }
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+                alert(
+                    "Unable to connect to server."
+                );
+
+            }
+
+        }
+        async function loadInventory() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/inventory"
+                    );
+
+
+                inventory =
+                    await response.json();
+
+
+                displayInventory(
+                    inventory
+                );
+
+
+                updateSummary(
+                    inventory
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+            }
+
+        }
+        function displayInventory(
+            items
+        ) {
+
+
+            const table =
+                document.getElementById(
+                    "inventoryTable"
+                );
+
+
+            if (
+                !items ||
+                items.length === 0
+            ) {
+
+                table.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="8"
+                            class="empty"
+                        >
+
+                            No inventory items found.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+
+            }
+
+
+            table.innerHTML = "";
+
+
+            items.forEach(
+                item => {
+
+
+                    const stock =
+                        Number(
+                            item.current_stock || 0
+                        );
+
+
+                    const sellingPrice =
+                        Number(
+                            item.selling_price || 0
+                        );
+
+
+                    const stockValue =
+                        stock *
+                        sellingPrice;
+
+
+                    let statusClass =
+                        "in-stock";
+
+
+                    if (
+                        item.stock_status ===
+                        "Low Stock"
+                    ) {
+
+                        statusClass =
+                            "low-stock";
+
+                    }
+
+
+                    if (
+                        item.stock_status ===
+                        "Out of Stock"
+                    ) {
+
+                        statusClass =
+                            "out-stock";
+
+                    }
+
+
+                    const row =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    row.innerHTML = `
+
+                        <td
+                            class="product-name"
+                        >
+                            ${item.product}
+                        </td>
+
+
+                        <td>
+                            ${item.category || "-"}
+                        </td>
+
+
+                        <td>
+                            ${item.unit || "-"}
+                        </td>
+
+
+                        <td>
+                            ${stock}
+                        </td>
+
+
+                        <td>
+                            ${item.minimum_stock || 0}
+                        </td>
+
+
+                        <td
+                            class="stock-value"
+                        >
+                            ₹${stockValue.toLocaleString(
+                                "en-IN"
+                            )}
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="status ${statusClass}"
+                            >
+
+                                ${item.stock_status}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+
+                            <button
+                                class="
+                                    action-btn
+                                    add-stock
+                                "
+                                onclick="
+                                    updateStock(
+                                        '${item._id}',
+                                        'add'
+                                    )
+                                "
+                            >
+
+                                + Stock
+
+                            </button>
+
+
+                            <button
+                                class="
+                                    action-btn
+                                    reduce-stock
+                                "
+                                onclick="
+                                    updateStock(
+                                        '${item._id}',
+                                        'reduce'
+                                    )
+                                "
+                            >
+
+                                - Stock
+
+                            </button>
+
+
+                            <button
+                                class="
+                                    action-btn
+                                    delete-btn
+                                "
+                                onclick="
+                                    deleteInventory(
+                                        '${item._id}'
+                                    )
+                                "
+                            >
+
+                                Delete
+
+                            </button>
+
+
+                        </td>
+
+                    `;
+
+
+                    table.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+        }
+        function updateSummary(
+            items
+        ) {
+
+
+            let inStock = 0;
+
+            let lowStock = 0;
+
+            let outStock = 0;
+
+
+            items.forEach(
+                item => {
+
+
+                    if (
+                        item.stock_status ===
+                        "In Stock"
+                    ) {
+
+                        inStock++;
+
+                    }
+
+
+                    else if (
+                        item.stock_status ===
+                        "Low Stock"
+                    ) {
+
+                        lowStock++;
+
+                    }
+
+
+                    else if (
+                        item.stock_status ===
+                        "Out of Stock"
+                    ) {
+
+                        outStock++;
+
+                    }
+
+                }
+            );
+
+
+            document
+                .getElementById(
+                    "totalProducts"
+                )
+                .textContent =
+                items.length;
+
+
+            document
+                .getElementById(
+                    "inStock"
+                )
+                .textContent =
+                inStock;
+
+
+            document
+                .getElementById(
+                    "lowStock"
+                )
+                .textContent =
+                lowStock;
+
+
+            document
+                .getElementById(
+                    "outStock"
+                )
+                .textContent =
+                outStock;
+
+        }
+        async function updateStock(
+            id,
+            action
+        ) {
+
+
+            const message =
+                action === "add"
+
+                    ? "Enter quantity to add:"
+
+                    : "Enter quantity to reduce:";
+
+
+            const quantity =
+                prompt(
+                    message
+                );
+
+
+            if (
+                quantity === null
+                ||
+                quantity === ""
+            ) {
+
+                return;
+
+            }
+
+
+            const number =
+                Number(
+                    quantity
+                );
+
+
+            if (
+                isNaN(number)
+                ||
+                number <= 0
+            ) {
+
+                alert(
+                    "Please enter a valid quantity."
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+
+                        "/api/inventory/" +
+                        id +
+                        "/stock",
+
+                        {
+
+                            method:
+                                "PUT",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            body:
+                                JSON.stringify({
+
+                                    quantity:
+                                        number,
+
+                                    action:
+                                        action
+
+                                })
+
+                        }
+
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    loadInventory();
+
+                }
+
+                else {
+
+                    alert(
+                        result.message
+                    );
+
+                }
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+                alert(
+                    "Unable to update stock."
+                );
+
+            }
+
+        }
+        async function deleteInventory(
+            id
+        ) {
+
+
+            if (
+                !confirm(
+                    "Delete this inventory item?"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+
+                        "/api/inventory/" +
+                        id,
+
+                        {
+
+                            method:
+                                "DELETE"
+
+                        }
+
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    loadInventory();
+
+                }
+
+                else {
+
+                    alert(
+                        result.message
+                    );
+
+                }
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    error
+                );
+
+                alert(
+                    "Unable to delete inventory."
+                );
+
+            }
+
+        }
+        function searchInventory() {
+
+
+            const search =
+                document
+                    .getElementById(
+                        "search"
+                    )
+                    .value
+                    .toLowerCase();
+
+
+            const filtered =
+                inventory.filter(
+                    item =>
+
+                        item.product
+                            .toLowerCase()
+                            .includes(search)
+
+                        ||
+
+                        (
+                            item.category || ""
+                        )
+                            .toLowerCase()
+                            .includes(search)
+
+                );
+
+
+            displayInventory(
+                filtered
+            );
+
+        }
+        function clearForm() {
+
+
+            document
+                .getElementById(
+                    "product"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "category"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "unit"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "openingStock"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "currentStock"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "minimumStock"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "purchasePrice"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "sellingPrice"
+                )
+                .value = "";
+
+        }
+        loadInventory();
+    </script>
+</body>
+</html>

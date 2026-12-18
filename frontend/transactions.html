@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DairyBook - Transactions</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: #f8f4ec;
+            color: #3b2a1e;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: #3b1f10;
+            color: white;
+            padding: 20px 14px;
+        }
+
+        .brand {
+            padding: 5px 8px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e6b23c;
+        }
+
+        .brand-subtitle {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #cbb9aa;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #927e70;
+            letter-spacing: 1.5px;
+            margin: 22px 8px 8px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            margin: 4px 0;
+            border-radius: 8px;
+            color: #d7c9be;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: #d69b20;
+            color: white;
+        }
+
+        .main {
+            margin-left: 220px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            font-family: Arial, sans-serif;
+            color: #918174;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .form-box {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 11px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .form-box h2 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: bold;
+            color: #6f5e50;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ded1c2;
+            border-radius: 6px;
+            outline: none;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #d49b25;
+        }
+
+        .amount-box {
+            background: #f8f1e3;
+            font-weight: bold;
+        }
+
+        .form-actions {
+            margin-top: 18px;
+        }
+
+        .save-btn {
+            background: #3b1f10;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 22px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .save-btn:hover {
+            background: #5a3019;
+        }
+
+        .table-box {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 11px;
+            overflow-x: auto;
+        }
+
+        .table-header {
+            padding: 17px;
+            border-bottom: 1px solid #eee4d7;
+        }
+
+        .table-header h2 {
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f5e8cf;
+            padding: 12px;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #806b55;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #eee4d7;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        .paid {
+            background: #d7f5e6;
+            color: #248153;
+            padding: 4px 9px;
+            border-radius: 15px;
+            font-size: 8px;
+        }
+
+        .pending {
+            background: #fff0bc;
+            color: #a77b00;
+            padding: 4px 9px;
+            border-radius: 15px;
+            font-size: 8px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #9a897a;
+        }
+
+        @media(max-width: 900px) {
+
+            .sidebar {
+                width: 70px;
+            }
+
+            .brand-name,
+            .brand-subtitle,
+            .menu-title {
+                display: none;
+            }
+
+            .menu-item span:last-child {
+                display: none;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-name">
+                🥛 DAIRYBOOK
+            </div>
+
+            <div class="brand-subtitle">
+                DAIRY MANAGEMENT
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+        <a href="/index" class="menu-item">
+
+            <span>📊</span>
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <div class="menu-title">
+            OPERATIONS
+        </div>
+
+        <a href="/customers" class="menu-item">
+
+            <span>👥</span>
+            <span>Customers</span>
+
+        </a>
+
+        <a href="/products" class="menu-item">
+
+            <span>🥛</span>
+            <span>Products</span>
+
+        </a>
+
+        <a href="/inventory" class="menu-item">
+
+            <span>📦</span>
+            <span>Inventory</span>
+
+        </a>
+
+        <a href="/billing" class="menu-item">
+
+            <span>🧾</span>
+            <span>Billing</span>
+
+        </a>
+
+
+        <div class="menu-title">
+            ANALYTICS
+        </div>
+
+        <a href="/analytics" class="menu-item">
+
+            <span>📈</span>
+            <span>Analytics</span>
+
+        </a>
+
+        <a href="/transactions" class="menu-item active">
+
+            <span>💰</span>
+            <span>Transactions</span>
+
+        </a>
+
+    </aside>
+
+    <main class="main">
+
+
+        <div class="header">
+
+            <div>
+
+                <h1>Transactions</h1>
+
+                <p>
+                    Record and manage your dairy sales transactions.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="form-box">
+
+            <h2>
+                Add New Transaction
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Invoice Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="invoice"
+                        placeholder="e.g. INV-001"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Customer
+                    </label>
+
+                    <select id="customer">
+
+                        <option value="">
+                            Select Customer
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Product
+                    </label>
+
+                    <select id="product">
+
+                       
+
+    <option value="Fresh Milk">
+        Fresh Milk
+    </option>
+
+    <option value="Toned Milk">
+        Toned Milk
+    </option>
+
+    <option value="Full Cream Milk">
+        Full Cream Milk
+    </option>
+
+    <option value="Double Toned Milk">
+        Double Toned Milk
+    </option>
+
+    <option value="Cow Milk">
+        Cow Milk
+    </option>
+
+    <option value="Buffalo Milk">
+        Buffalo Milk
+    </option>
+
+    <option value="A2 Milk">
+        A2 Milk
+    </option>
+
+    <option value="Curd">
+        Curd
+    </option>
+
+    <option value="Buttermilk">
+        Buttermilk
+    </option>
+
+    <option value="Paneer">
+        Paneer
+    </option>
+
+    <option value="Butter">
+        Butter
+    </option>
+
+    <option value="Ghee">
+        Ghee
+    </option>
+
+    <option value="Cheese">
+        Cheese
+    </option>
+
+    <option value="Milk Powder">
+        Milk Powder
+    </option>
+
+    <option value="Flavoured Milk">
+        Flavoured Milk
+    </option>
+
+    <option value="Cream">
+        Cream
+    </option>
+
+    <option value="Other">
+        Other
+    </option>
+
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        placeholder="Quantity"
+                        min="0"
+                        step="0.01"
+                        oninput="calculateAmount()"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Rate
+                    </label>
+
+                    <input
+                        type="number"
+                        id="rate"
+                        placeholder="Rate"
+                        min="0"
+                        step="0.01"
+                        oninput="calculateAmount()"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Total Amount
+                    </label>
+
+                    <input
+                        type="text"
+                        id="amount"
+                        class="amount-box"
+                        value="₹0"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Payment Status
+                    </label>
+
+                    <select id="status">
+
+                        <option value="Paid">
+                            Paid
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    class="save-btn"
+                    onclick="saveTransaction()"
+                >
+                    Save Transaction
+                </button>
+
+            </div>
+
+        </div>
+        <div class="table-box">
+
+            <div class="table-header">
+
+                <h2>
+                    Recent Transactions
+                </h2>
+
+            </div>
+
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Invoice
+                        </th>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Quantity
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="transactionTable">
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="empty"
+                        >
+                            Loading transactions...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    </main>
+
+    <script>
+
+        function calculateAmount() {
+
+            const quantity =
+                parseFloat(
+                    document.getElementById("quantity").value
+                ) || 0;
+
+            const rate =
+                parseFloat(
+                    document.getElementById("rate").value
+                ) || 0;
+
+            const amount = quantity * rate;
+
+            document.getElementById("amount").value =
+                "₹" + amount.toFixed(2);
+
+        }
+
+        async function loadCustomers() {
+
+            try {
+
+                const response =
+                    await fetch("/api/customers");
+
+                const customers =
+                    await response.json();
+
+                const select =
+                    document.getElementById("customer");
+
+                customers.forEach(customer => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value =
+                        customer.name;
+
+                    option.textContent =
+                        customer.name;
+
+                    select.appendChild(option);
+
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Customer loading error:",
+                    error
+                );
+
+            }
+
+        }
+
+        async function saveTransaction() {
+
+            const invoice =
+                document.getElementById("invoice").value.trim();
+
+            const customer =
+                document.getElementById("customer").value;
+
+            const product =
+                document.getElementById("product").value;
+
+            const quantity =
+                parseFloat(
+                    document.getElementById("quantity").value
+                ) || 0;
+
+            const rate =
+                parseFloat(
+                    document.getElementById("rate").value
+                ) || 0;
+
+            const status =
+                document.getElementById("status").value;
+
+
+            const amount =
+                quantity * rate;
+
+
+            if (
+                !invoice ||
+                !customer ||
+                !product ||
+                quantity <= 0 ||
+                rate <= 0
+            ) {
+
+                alert(
+                    "Please fill all transaction details."
+                );
+
+                return;
+
+            }
+
+
+            const transaction = {
+
+                invoice: invoice,
+
+                customer: customer,
+
+                product: product,
+
+                quantity: quantity,
+
+                rate: rate,
+
+                amount: amount,
+
+                status: status
+
+            };
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/transactions",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify(transaction)
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    alert(
+                        "Transaction added successfully!"
+                    );
+
+                    clearTransactionForm();
+
+                    loadTransactions();
+
+                } else {
+
+                    alert(result.message);
+
+                }
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Unable to connect to server."
+                );
+
+            }
+
+        }
+
+        async function loadTransactions() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/transactions"
+                    );
+
+                const transactions =
+                    await response.json();
+
+                displayTransactions(
+                    transactions
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Transaction loading error:",
+                    error
+                );
+
+            }
+
+        }
+
+        function displayTransactions(
+            transactions
+        ) {
+
+            const table =
+                document.getElementById(
+                    "transactionTable"
+                );
+
+
+            if (transactions.length === 0) {
+
+                table.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="empty"
+                        >
+                            No transactions found.
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+
+            }
+
+
+            table.innerHTML = "";
+
+
+            transactions.forEach(
+                transaction => {
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    row.innerHTML = `
+
+                        <td>
+                            ${transaction.invoice || "-"}
+                        </td>
+
+                        <td>
+                            ${transaction.customer || "-"}
+                        </td>
+
+                        <td>
+                            ${transaction.product || "-"}
+                        </td>
+
+                        <td>
+                            ${transaction.quantity || 0}
+                        </td>
+
+                        <td>
+                            ₹${Number(
+                                transaction.amount || 0
+                            ).toFixed(2)}
+                        </td>
+
+                        <td>
+
+                            <span class="${
+                                transaction.status === "Paid"
+                                    ? "paid"
+                                    : "pending"
+                            }">
+
+                                ${transaction.status || "Pending"}
+
+                            </span>
+
+                        </td>
+
+                    `;
+
+
+                    table.appendChild(row);
+
+                }
+            );
+
+        }
+        function clearTransactionForm() {
+
+            document.getElementById(
+                "invoice"
+            ).value = "";
+
+            document.getElementById(
+                "customer"
+            ).value = "";
+
+            document.getElementById(
+                "product"
+            ).value = "";
+
+            document.getElementById(
+                "quantity"
+            ).value = "";
+
+            document.getElementById(
+                "rate"
+            ).value = "";
+
+            document.getElementById(
+                "amount"
+            ).value = "₹0";
+
+            document.getElementById(
+                "status"
+            ).value = "Paid";
+
+        }
+        loadCustomers();
+        loadTransactions();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DairyBook </title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: #f8f4ec;
+            color: #3b2a1e;
+            min-height: 100vh;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: #3b1f10;
+            color: white;
+            padding: 20px 14px;
+            z-index: 1000;
+        }
+
+
+        .brand {
+            padding: 5px 8px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e6b23c;
+            letter-spacing: 1px;
+        }
+
+
+        .brand-subtitle {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: #cbb9aa;
+            margin-top: 3px;
+        }
+
+
+        .menu-title {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #927e70;
+            letter-spacing: 1.5px;
+            margin: 22px 8px 8px;
+            text-transform: uppercase;
+        }
+
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            margin: 4px 0;
+            border-radius: 8px;
+            color: #d7c9be;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+
+        .menu-item:hover {
+            background: #4b2a19;
+            color: white;
+        }
+
+
+        .menu-item.active {
+            background: #d69b20;
+            color: white;
+            font-weight: bold;
+        }
+
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+        .profile {
+            position: absolute;
+            bottom: 15px;
+            left: 14px;
+            right: 14px;
+            background: #4a2918;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .profile-circle {
+            width: 30px;
+            height: 30px;
+            background: #d9a72e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+
+        .profile-info {
+            flex: 1;
+        }
+
+
+        .profile-name {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: white;
+        }
+
+
+        .profile-role {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #bda99b;
+            margin-top: 2px;
+        }
+        .logout-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    background-color: #6b422e;
+    color: #fffaf2;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #6b422e;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #f5ead8;
+    color: #6b422e;
+}
+
+       
+        .main {
+            margin-left: 220px;
+            padding: 28px 30px;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+
+        .greeting h1 {
+            font-size: 27px;
+            font-weight: bold;
+            color: #3d2a1e;
+        }
+
+
+        .greeting p {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #9a8879;
+            margin-top: 4px;
+        }
+
+
+        .date-section {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            color: #8d7c6d;
+            padding-top: 6px;
+        }
+
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+
+        .card {
+            background: white;
+            border-radius: 11px;
+            padding: 25px 22px;
+            min-height: 170px;
+            border: 1px solid #eadfce;
+            box-shadow: 0 3px 10px rgba(75, 48, 25, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .card:nth-child(1) {
+            border-top: 3px solid #d39b20;
+        }
+
+
+        .card:nth-child(2) {
+            border-top: 3px solid #31895e;
+        }
+
+
+        .card:nth-child(3) {
+            border-top: 3px solid #e13e3e;
+        }
+
+
+        .card:nth-child(4) {
+            border-top: 3px solid #3193d1;
+        }
+
+
+        .card-icon {
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+
+        .card-value {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 3px;
+            color: #38271d;
+        }
+
+
+        .card-title {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #8c7c6e;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+
+        .card-change {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            margin-top: 10px;
+        }
+
+
+        .positive {
+            color: #369263;
+        }
+
+
+        .negative {
+            color: #d94b4b;
+        }
+
+
+        .warning {
+            color: #d69b20;
+        }
+
+
+       .content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: 100%;
+}
+
+
+        .box {
+    width: 100%;
+    background: white;
+    border: 1px solid #eadfce;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px rgba(75, 48, 25, 0.05);
+}
+
+
+        .box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 17px 12px;
+        }
+
+
+        .box-header h2 {
+            font-size: 16px;
+            color: #3c2b20;
+        }
+
+
+        .view-all {
+            font-family: Arial, sans-serif;
+            color: #b57d12;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+
+        th {
+            background: #f5e8cf;
+            padding: 9px 13px;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #8b7257;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+
+        td {
+            padding: 11px 13px;
+            border-bottom: 1px solid #eee4d7;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            color: #4d4037;
+        }
+
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        .invoice {
+            font-weight: bold;
+            color: #4b3425;
+        }
+
+
+        .amount {
+            font-weight: bold;
+        }
+
+
+        .status {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 8px;
+        }
+
+
+        .paid {
+            background: #d7f5e6;
+            color: #248153;
+        }
+
+
+        .pending {
+            background: #fff0bc;
+            color: #a77b00;
+        }
+
+        .stock-box {
+            padding-bottom: 10px;
+        }
+
+
+        .stock-item {
+            padding: 12px 17px;
+            border-bottom: 1px solid #eee4d7;
+        }
+
+
+        .stock-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .stock-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+
+        .product-name {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            color: #514035;
+        }
+
+
+        .stock-number {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #8b7a6d;
+        }
+
+
+        .progress-bg {
+            width: 100%;
+            height: 5px;
+            background: #eee7dc;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+
+        .progress {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+
+        .progress.yellow {
+            background: #d9a02b;
+            width: 30%;
+        }
+
+
+        .progress.orange {
+            background: #d58b28;
+            width: 20%;
+        }
+
+
+        .progress.red {
+            background: #dc4747;
+            width: 12%;
+        }
+
+
+        .stock-warning {
+            font-family: Arial, sans-serif;
+            font-size: 8px;
+            color: #d94b4b;
+            margin-top: 5px;
+        }
+
+        .analytics {
+            margin-top: 18px;
+        }
+
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding: 0 17px 17px;
+        }
+
+
+        .analytics-card {
+            background: #faf7f1;
+            border-radius: 8px;
+            padding: 14px;
+            border: 1px solid #eee4d7;
+        }
+
+
+        .analytics-card h4 {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #8a796a;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+
+        .analytics-value {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .prediction {
+            margin-top: 18px;
+            background: #3b1f10;
+            color: white;
+            border-radius: 11px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .prediction h2 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+
+        .prediction p {
+            font-family: Arial, sans-serif;
+            color: #d5c2b5;
+            font-size: 10px;
+        }
+
+
+        .prediction-value {
+            background: #d9a02b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+
+        .prediction-value strong {
+            display: block;
+            font-size: 20px;
+        }
+
+
+        .prediction-value span {
+            font-family: Arial, sans-serif;
+            font-size: 8px;
+        }
+        .logout-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #3b1f10;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #70452d;
+}
+
+
+        @media (max-width: 1100px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 750px) {
+
+            .sidebar {
+                width: 70px;
+            }
+
+            .brand-name,
+            .brand-subtitle,
+            .menu-title,
+            .menu-text,
+            .profile-info {
+                display: none;
+            }
+
+            .brand {
+                text-align: center;
+            }
+
+            .menu-item {
+                justify-content: center;
+            }
+
+            .profile {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .filter-bar {
+                flex-wrap: wrap;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-name">
+                🥛 DAIRYBOOK
+            </div>
+
+            <div class="brand-subtitle">
+                DAIRY MANAGEMENT
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            Main
+        </div>
+
+
+        <a class="menu-item active" href="/index">
+
+            <span class="menu-icon">📊</span>
+
+            <span class="menu-text">
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <div class="menu-title">
+            Operations
+        </div>
+
+
+        <a class="menu-item" href="/customers">
+
+            <span class="menu-icon">👥</span>
+
+            <span class="menu-text">
+                Customers
+            </span>
+
+        </a>
+
+
+        <a class="menu-item" href="/products">
+
+            <span class="menu-icon">🥛</span>
+
+            <span class="menu-text">
+                Products
+            </span>
+
+        </a>
+
+
+        <a class="menu-item" href="/inventory">
+
+            <span class="menu-icon">📦</span>
+
+            <span class="menu-text">
+                Inventory
+            </span>
+
+        </a>
+
+
+        <a class="menu-item" href="/billing">
+
+            <span class="menu-icon">🧾</span>
+
+            <span class="menu-text">
+                Billing
+            </span>
+
+        </a>
+
+
+        <div class="menu-title">
+            Analytics
+        </div>
+
+
+        <a class="menu-item" href="/analytics">
+
+            <span class="menu-icon">📈</span>
+
+            <span class="menu-text">
+                Analytics
+            </span>
+
+        </a>
+
+
+        <a class="menu-item" href="/transactions">
+
+            <span class="menu-icon">💰</span>
+
+            <span class="menu-text">
+                Transactions
+            </span>
+
+        </a>
+
+        <div class="profile">
+
+            <div class="profile-circle">
+                A
+            </div>
+
+            <div class="profile-info">
+
+                <div class="profile-name">
+                    Admin
+                </div>
+
+                <div class="profile-role">
+                    Shop Owner
+                </div>
+
+            </div>
+        <button >
+            <a href="/" class="logout-btn">
+    Logout ↪
+</a>
+</button>
+
+        </div>
+
+
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+
+            <div class="greeting">
+
+                <h1>
+                    Hello..! 👋
+                </h1>
+
+                <p>
+                    Here's what's happening at your dairy today.
+                </p>
+
+            </div>
+        </div>
+        <section class="cards">
+            <div class="card">
+
+                <div class="card-icon">
+                    👥
+                </div>
+
+                <div
+                    class="card-value"
+                    id="totalCustomers"
+                >
+                    0
+                </div>
+
+                <div class="card-title">
+                    Total Customers
+                </div>
+
+                <div class="card-change positive">
+                    ↑ +3 this week
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    💰
+                </div>
+
+                <div
+                    class="card-value"
+                    id="todayRevenue"
+                >
+                    ₹0
+                </div>
+
+                <div class="card-title">
+                    Today's Revenue
+                </div>
+
+                <div class="card-change positive">
+                    ↑ ₹420 vs yesterday
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    📦
+                </div>
+
+                <div
+                    class="card-value"
+                    id="lowStockCount"
+                >
+                    1
+                </div>
+
+                <div class="card-title">
+                    Low Stock Alerts
+                </div>
+
+                <div class="card-change negative">
+                    ⚠ Needs attention
+                </div>
+
+            </div>
+        </section>
+        <section class="content-grid">
+            <div class="box">
+                <div class="box-header">
+
+                    <h2>
+                        Recent Transactions
+                    </h2>
+
+                    <a
+                        class="view-all"
+                        href="/transactions"
+                        style="text-decoration:none;"
+                    >
+                        View All →
+                    </a>
+
+                </div>
+
+
+                <div class="table-container">
+
+
+                    <table>
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Invoice
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+                        <tbody id="recentTransactionsBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    style="text-align:center;"
+                                >
+                                    Loading transactions...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+    </main>
+    <script>
+        async function loadDashboardData() {
+
+            try {
+
+                const response =
+                    await fetch("/api/dashboard");
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Dashboard API failed"
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "Dashboard Data:",
+                    data
+                );
+                const totalCustomers =
+                    document.getElementById(
+                        "totalCustomers"
+                    );
+
+
+                if (totalCustomers) {
+
+                    totalCustomers.textContent =
+                        data.total_customers || 0;
+
+                }
+                const todayRevenue =
+                    document.getElementById(
+                        "todayRevenue"
+                    );
+
+                if (todayRevenue) {
+
+                    todayRevenue.textContent =
+                        "₹" +
+                        Number(
+                            data.today_revenue || 0
+                        ).toLocaleString("en-IN");
+
+                }
+
+                loadRecentTransactions(
+                    data.transactions || []
+                );
+
+            }
+            catch (error) {
+
+                console.error(
+                    "Dashboard data error:",
+                    error
+                );
+
+                const tableBody =
+                    document.getElementById(
+                        "recentTransactionsBody"
+                    );
+
+
+                if (tableBody) {
+
+                    tableBody.innerHTML = `
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                style="
+                                    text-align:center;
+                                    color:#d94b4b;
+                                "
+                            >
+
+                                Unable to load transactions
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                }
+
+            }
+
+        }
+        function loadRecentTransactions(
+            transactions
+        ) {
+
+
+            const tableBody =
+                document.getElementById(
+                    "recentTransactionsBody"
+                );
+
+            if (!tableBody) {
+
+                return;
+
+            }
+            if (
+                !transactions ||
+                transactions.length === 0
+            ) {
+
+                tableBody.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            style="text-align:center;"
+                        >
+
+                            No transactions available
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+
+            }
+
+            const recentTransactions =
+                transactions
+                    .slice()
+                    .reverse()
+                    .slice(0, 5);
+
+            tableBody.innerHTML = "";
+
+            recentTransactions.forEach(
+                transaction => {
+
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    const status =
+                        transaction.status ||
+                        "Pending";
+
+
+                    const statusClass =
+                        status.toLowerCase() === "paid"
+                            ? "paid"
+                            : "pending";
+
+                    row.innerHTML = `
+
+                        <td class="invoice">
+
+                            ${transaction.invoice || "-"}
+
+                        </td>
+
+
+                        <td>
+
+                            ${transaction.customer || "-"}
+
+                        </td>
+
+
+                        <td class="amount">
+
+                            ₹${Number(
+                                transaction.amount || 0
+                            ).toLocaleString("en-IN")}
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="status ${statusClass}"
+                            >
+
+                                ${status}
+
+                            </span>
+
+                        </td>
+
+                    `;
+
+
+                    tableBody.appendChild(row);
+
+                }
+            );
+
+        }
+        loadDashboardData();
+    </script>
+</body>
+</html>

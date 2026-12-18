@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DairyBook - Register</title>
+
+    
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: #f8f4ec;
+        color: #3b2a1e;
+        min-height: 100vh;
+    }
+    .container,
+    .card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 450px;
+        margin: 40px auto;
+        padding: 30px;
+        border: 1px solid #eadfce;
+        border-radius: 11px;
+        box-shadow: 0 3px 10px rgba(75, 48, 25, 0.05);
+    }
+    main {
+        max-width: 900px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    main .card {
+        max-width: none;
+        margin: 0;
+    }
+
+    header {
+        background: #3b1f10;
+        color: white;
+        padding: 18px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1,
+    h1 {
+        color: #3b1f10;
+    }
+
+    header h1 {
+        color: #e6b23c;
+        margin: 0;
+    }
+
+    h2 {
+        color: #3b2a1e;
+    }
+
+    p {
+        color: #8d7c6d;
+        line-height: 1.6;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        margin-bottom: 6px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: bold;
+        color: #49372b;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dfd2c3;
+        border-radius: 6px;
+        background: #fffdf9;
+        color: #3b2a1e;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #d69b20;
+        box-shadow: 0 0 0 2px rgba(214, 155, 32, 0.15);
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    button {
+        padding: 12px 18px;
+        margin-top: 20px;
+        background: #3b1f10;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    form button {
+        width: 100%;
+    }
+
+    button:hover {
+        background: #5a3019;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+    a {
+        color: #b57d12;
+        font-weight: bold;
+    }
+
+    a:hover {
+        color: #3b1f10;
+    }
+
+    .links {
+        text-align: center;
+        margin-top: 20px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    #message {
+        margin-top: 14px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    .detail {
+        padding: 14px 0;
+        border-bottom: 1px solid #eee4d7;
+    }
+
+    .label {
+        color: #8d7c6d;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+    }
+
+    .value {
+        margin-top: 6px;
+        color: #3b2a1e;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 520px) {
+        .container,
+        .card {
+            width: calc(100% - 30px);
+            padding: 22px;
+        }
+
+        header {
+            padding: 15px;
+        }
+
+        main {
+            margin-top: 15px;
+            padding: 15px;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+<div class="container">
+    <h1>DairyBook</h1>
+    <h2>Create Account</h2>
+    <p>Register as a DairyBook customer.</p>
+
+    <form id="registerForm">
+        <label for="name">Full Name</label>
+        <input id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="phone">Mobile Number</label>
+        <input id="phone" name="phone"
+               type="tel" pattern="[0-9]{10}"
+               maxlength="10" required>
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" required></textarea>
+
+        <label for="password">Password</label>
+        <input id="password" name="password"
+               type="password" minlength="8" required>
+
+        <button type="submit" id="registerBtn">
+            Register
+        </button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <div class="links">
+        Already have an account?
+        <a href="/customer/login">Login here</a>
+    </div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener(
+    "submit", async function(event) {
+        event.preventDefault();
+
+        const message = document.getElementById("message");
+        const button = document.getElementById("registerBtn");
+
+        message.textContent = "";
+        button.disabled = true;
+
+        const data = Object.fromEntries(
+            new FormData(this).entries()
+        );
+
+        try {
+            const response = await fetch("/api/customer/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Registration failed.");
+            }
+
+            message.textContent = result.message;
+            message.style.color = "green";
+            this.reset();
+
+            setTimeout(function() {
+                window.location.href = "/customer/login";
+            }, 1000);
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.style.color = "red";
+        } finally {
+            button.disabled = false;
+        }
+    }
+);
+</script>
+</body>
+</html>

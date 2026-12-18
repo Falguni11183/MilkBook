@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DairyBook - Products</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            background: #f8f4ec;
+
+            color: #3b2a1e;
+
+            min-height: 100vh;
+
+        }
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+
+            top: 0;
+
+            width: 220px;
+
+            height: 100vh;
+
+            background: #3b1f10;
+
+            color: white;
+
+            padding: 20px 14px;
+
+        }
+
+
+        .brand {
+
+            padding:
+                5px
+                8px
+                25px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        .brand-name {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            color: #e6b23c;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .brand-subtitle {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            color: #cbb9aa;
+
+            margin-top: 3px;
+
+        }
+
+
+        .menu-title {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 9px;
+
+            color: #927e70;
+
+            letter-spacing: 1.5px;
+
+            margin:
+                22px
+                8px
+                8px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .menu-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding:
+                11px
+                12px;
+
+            margin: 4px 0;
+
+            border-radius: 8px;
+
+            color: #d7c9be;
+
+            text-decoration: none;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .menu-item:hover {
+
+            background: #4b2a19;
+
+            color: white;
+
+        }
+
+
+        .menu-item.active {
+
+            background: #d69b20;
+
+            color: white;
+
+            font-weight: bold;
+
+        }
+        .profile {
+
+            position: absolute;
+
+            bottom: 15px;
+
+            left: 14px;
+
+            right: 14px;
+
+            background: #4a2918;
+
+            border-radius: 8px;
+
+            padding: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .profile-circle {
+
+            width: 30px;
+
+            height: 30px;
+
+            background: #d9a72e;
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            font-weight: bold;
+
+        }
+
+
+        .profile-info {
+
+            flex: 1;
+
+        }
+
+
+        .profile-name {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 12px;
+
+            color: white;
+
+        }
+
+
+        .profile-role {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 9px;
+
+            color: #bda99b;
+
+            margin-top: 2px;
+
+        }
+        .main {
+
+            margin-left: 220px;
+
+            padding: 30px;
+
+            min-height: 100vh;
+
+        }
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .header h1 {
+
+            font-size: 27px;
+
+            color: #3d2a1e;
+
+        }
+
+
+        .header p {
+
+            font-family: Arial, sans-serif;
+
+            color: #918174;
+
+            font-size: 11px;
+
+            margin-top: 5px;
+
+        }
+
+
+        .add-btn {
+
+            background: #d49b25;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 7px;
+
+            padding:
+                11px
+                18px;
+
+            cursor: pointer;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 12px;
+
+        }
+
+
+        .add-btn:hover {
+
+            background: #b98217;
+
+        }
+        .form-box {
+
+            background: white;
+
+            border:
+                1px solid
+                #eadfce;
+
+            border-radius: 11px;
+
+            padding: 22px;
+
+            margin-bottom: 20px;
+
+            display: none;
+
+        }
+
+
+        .form-box.show {
+
+            display: block;
+
+        }
+
+
+        .form-box h2 {
+
+            font-size: 17px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            color: #6f5e50;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .form-group input,
+
+        .form-group select,
+
+        .form-group textarea {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border:
+                1px solid
+                #ded1c2;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 11px;
+
+        }
+
+
+        .form-group textarea {
+
+            resize: vertical;
+
+            min-height: 70px;
+
+        }
+
+
+        .form-group input:focus,
+
+        .form-group select:focus,
+
+        .form-group textarea:focus {
+
+            border-color: #d49b25;
+
+        }
+
+
+        .form-actions {
+
+            margin-top: 18px;
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+
+        .save-btn {
+
+            background: #3b1f10;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            padding:
+                10px
+                20px;
+
+            cursor: pointer;
+
+        }
+
+
+        .cancel-btn {
+
+            background: #eee5d9;
+
+            color: #49372b;
+
+            border: none;
+
+            border-radius: 6px;
+
+            padding:
+                10px
+                20px;
+
+            cursor: pointer;
+
+        }
+        .search-box {
+
+            background: white;
+
+            padding: 15px;
+
+            border:
+                1px solid
+                #eadfce;
+
+            border-radius:
+                11px
+                11px
+                0
+                0;
+
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            padding:
+                10px
+                12px;
+
+            border:
+                1px solid
+                #ded1c2;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 11px;
+
+        }
+
+        .table-box {
+
+            background: white;
+
+            border:
+                1px solid
+                #eadfce;
+
+            border-top: none;
+
+            border-radius:
+                0
+                0
+                11px
+                11px;
+
+            overflow-x: auto;
+
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+        }
+
+
+        th {
+
+            background: #f5e8cf;
+
+            padding: 12px;
+
+            text-align: left;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 9px;
+
+            color: #806b55;
+
+            text-transform: uppercase;
+
+        }
+
+
+        td {
+
+            padding:
+                13px
+                12px;
+
+            border-bottom:
+                1px solid
+                #eee4d7;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 11px;
+
+        }
+
+
+        .product-name {
+
+            font-weight: bold;
+
+            color: #4b3425;
+
+        }
+
+
+        .price {
+
+            font-weight: bold;
+
+            color: #4b3425;
+
+        }
+
+
+        .active-status {
+
+            background: #d7f5e6;
+
+            color: #248153;
+
+            padding:
+                4px
+                9px;
+
+            border-radius: 15px;
+
+            font-size: 8px;
+
+        }
+
+
+        .delete-btn {
+
+            background: #fbe0df;
+
+            color: #c43e3e;
+
+            border: none;
+
+            padding:
+                6px
+                10px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 9px;
+
+        }
+
+
+        .empty {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #9a897a;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 11px;
+
+        }
+
+        @media(max-width: 800px) {
+
+            .sidebar {
+
+                width: 70px;
+
+            }
+
+
+            .brand-name,
+
+            .brand-subtitle,
+
+            .menu-title,
+
+            .profile-info {
+
+                display: none;
+
+            }
+
+
+            .menu-item span:last-child {
+
+                display: none;
+
+            }
+
+
+            .main {
+
+                margin-left: 70px;
+
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+
+            <div class="brand-name">
+                🥛 DAIRYBOOK
+            </div>
+
+            <div class="brand-subtitle">
+                DAIRY MANAGEMENT
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+
+        <a
+            href="/index"
+            class="menu-item"
+        >
+
+            <span>📊</span>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <div class="menu-title">
+            OPERATIONS
+        </div>
+
+
+        <a
+            href="/customers"
+            class="menu-item"
+        >
+
+            <span>👥</span>
+
+            <span>Customers</span>
+
+        </a>
+
+
+        <a
+            href="/products"
+            class="menu-item active"
+        >
+
+            <span>🥛</span>
+
+            <span>Products</span>
+
+        </a>
+
+
+        <a
+            href="/inventory"
+            class="menu-item"
+        >
+
+            <span>📦</span>
+
+            <span>Inventory</span>
+
+        </a>
+
+
+        <a
+            href="/billing"
+            class="menu-item"
+        >
+
+            <span>🧾</span>
+
+            <span>Billing</span>
+
+        </a>
+
+
+        <div class="menu-title">
+            ANALYTICS
+        </div>
+
+
+        <a
+            href="/analytics"
+            class="menu-item"
+        >
+
+            <span>📈</span>
+
+            <span>Analytics</span>
+
+        </a>
+
+
+        <a
+            href="/transactions"
+            class="menu-item"
+        >
+
+            <span>💰</span>
+
+            <span>Transactions</span>
+
+        </a>
+
+
+        <div class="profile">
+
+            <div class="profile-circle">
+                A
+            </div>
+
+            <div class="profile-info">
+
+                <div class="profile-name">
+                    Admin
+                </div>
+
+                <div class="profile-role">
+                    Shop Owner
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+    <main class="main">
+
+
+        <div class="header">
+
+            <div>
+
+                <h1>
+                    Products
+                </h1>
+
+                <p>
+                    Manage your dairy products and pricing.
+                </p>
+
+            </div>
+
+
+            <button
+                class="add-btn"
+                onclick="showForm()"
+            >
+                + Add Product
+            </button>
+
+        </div>
+
+        <div
+            class="form-box"
+            id="productForm"
+        >
+
+            <h2>
+                Add New Product
+            </h2>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Product Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Enter product name"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Category *
+                    </label>
+
+                    <select id="category">
+
+                        <option value="Milk">
+                            Milk
+                        </option>
+
+                        <option value="Dairy Products">
+                            Dairy Products
+                        </option>
+
+                        <option value="Milk Products">
+                            Milk Products
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Unit *
+                    </label>
+
+                    <select id="unit">
+
+                        <option value="Litre">
+                            Litre
+                        </option>
+
+                        <option value="Kg">
+                            Kg
+                        </option>
+
+                        <option value="Gram">
+                            Gram
+                        </option>
+
+                        <option value="Packet">
+                            Packet
+                        </option>
+
+                        <option value="Piece">
+                            Piece
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Purchase Price
+                    </label>
+
+                    <input
+                        type="number"
+                        id="purchasePrice"
+                        placeholder="Enter purchase price"
+                        min="0"
+                        step="0.01"
+                    >
+
+                </div>
+                <div class="form-group">
+
+                    <label>
+                        Selling Price *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sellingPrice"
+                        placeholder="Enter selling price"
+                        min="0"
+                        step="0.01"
+                    >
+
+                </div>
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select id="status">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+                <div
+                    class="form-group"
+                    style="grid-column:1 / -1;"
+                >
+
+                    <label>
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Enter product description"
+                    ></textarea>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    class="save-btn"
+                    onclick="saveProduct()"
+                >
+                    Save Product
+                </button>
+
+
+                <button
+                    class="cancel-btn"
+                    onclick="hideForm()"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search product by name or category..."
+                onkeyup="searchProducts()"
+            >
+
+        </div>
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Unit
+                        </th>
+
+                        <th>
+                            Purchase Price
+                        </th>
+
+                        <th>
+                            Selling Price
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="productTable">
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="empty"
+                        >
+                            Loading products...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script>
+        function showForm() {
+
+            document
+                .getElementById("productForm")
+                .classList.add("show");
+
+        }
+        function hideForm() {
+
+            document
+                .getElementById("productForm")
+                .classList.remove("show");
+
+        }
+
+        async function saveProduct() {
+
+
+            const name =
+                document
+                    .getElementById("productName")
+                    .value
+                    .trim();
+
+
+            const category =
+                document
+                    .getElementById("category")
+                    .value;
+
+
+            const unit =
+                document
+                    .getElementById("unit")
+                    .value;
+
+
+            const purchasePrice =
+                document
+                    .getElementById("purchasePrice")
+                    .value;
+
+
+            const sellingPrice =
+                document
+                    .getElementById("sellingPrice")
+                    .value;
+
+
+            const status =
+                document
+                    .getElementById("status")
+                    .value;
+
+
+            const description =
+                document
+                    .getElementById("description")
+                    .value
+                    .trim();
+
+            if (!name) {
+
+                alert(
+                    "Please enter product name."
+                );
+
+                return;
+
+            }
+
+
+            if (!sellingPrice) {
+
+                alert(
+                    "Please enter selling price."
+                );
+
+                return;
+
+            }
+
+            const product = {
+
+                name: name,
+
+                category: category,
+
+                unit: unit,
+
+                purchase_price:
+                    Number(
+                        purchasePrice || 0
+                    ),
+
+                selling_price:
+                    Number(
+                        sellingPrice || 0
+                    ),
+
+                status: status,
+
+                description: description
+
+            };
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "/api/products",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json"
+
+                            },
+
+                            body:
+                                JSON.stringify(
+                                    product
+                                )
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    alert(
+                        "Product added successfully!"
+                    );
+
+
+                    clearForm();
+
+
+                    hideForm();
+
+
+                    loadProducts();
+
+                }
+
+
+                else {
+
+                    alert(
+                        result.message
+                    );
+
+                }
+
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Unable to connect to server."
+                );
+
+            }
+
+        }
+
+        async function loadProducts() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/products"
+                    );
+
+
+                const products =
+                    await response.json();
+
+
+                displayProducts(
+                    products
+                );
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+            }
+
+        }
+
+        function displayProducts(
+            products
+        ) {
+
+
+            const table =
+                document.getElementById(
+                    "productTable"
+                );
+
+
+            if (
+                !products ||
+                products.length === 0
+            ) {
+
+                table.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="empty"
+                        >
+
+                            No products found.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+
+            }
+
+
+            table.innerHTML = "";
+
+
+            products.forEach(
+                product => {
+
+
+                    const row =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    row.innerHTML = `
+
+                        <td
+                            class="product-name"
+                        >
+                            ${product.name}
+                        </td>
+
+
+                        <td>
+                            ${product.category}
+                        </td>
+
+
+                        <td>
+                            ${product.unit}
+                        </td>
+
+
+                        <td
+                            class="price"
+                        >
+                            ₹${Number(
+                                product.purchase_price || 0
+                            ).toLocaleString("en-IN")}
+                        </td>
+
+
+                        <td
+                            class="price"
+                        >
+                            ₹${Number(
+                                product.selling_price || 0
+                            ).toLocaleString("en-IN")}
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="active-status"
+                                style="
+                                    ${
+                                        product.status === "Inactive"
+                                        ? "background:#fbe0df;color:#c43e3e;"
+                                        : ""
+                                    }
+                                "
+                            >
+
+                                ${product.status}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <button
+                                class="delete-btn"
+                                onclick="deleteProduct(
+                                    '${product._id}'
+                                )"
+                            >
+
+                                Delete
+
+                            </button>
+
+                        </td>
+
+                    `;
+
+
+                    table.appendChild(
+                        row
+                    );
+
+                }
+            );
+
+        }
+
+        async function deleteProduct(
+            id
+        ) {
+
+
+            if (
+                !confirm(
+                    "Delete this product?"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+
+                        "/api/products/" +
+                        id,
+
+                        {
+
+                            method:
+                                "DELETE"
+
+                        }
+
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    loadProducts();
+
+                }
+
+                else {
+
+                    alert(
+                        result.message
+                    );
+
+                }
+
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Unable to delete product."
+                );
+
+            }
+
+        }
+        async function searchProducts() {
+
+
+            const search =
+                document
+                    .getElementById("search")
+                    .value
+                    .toLowerCase();
+
+
+            const response =
+                await fetch(
+                    "/api/products"
+                );
+
+
+            const products =
+                await response.json();
+
+
+            const filtered =
+                products.filter(
+                    product =>
+
+                        product.name
+                            .toLowerCase()
+                            .includes(search)
+
+                        ||
+
+                        product.category
+                            .toLowerCase()
+                            .includes(search)
+
+                );
+
+
+            displayProducts(
+                filtered
+            );
+
+        }
+
+        function clearForm() {
+
+            document
+                .getElementById(
+                    "productName"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "purchasePrice"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "sellingPrice"
+                )
+                .value = "";
+
+
+            document
+                .getElementById(
+                    "description"
+                )
+                .value = "";
+
+        }
+        loadProducts();
+    </script>
+</body>
+</html>

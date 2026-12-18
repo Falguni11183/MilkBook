@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DairyBook - Analytics</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:#f8f4ec;
+    color:#3b2a1e;
+    min-height:100vh;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:220px;
+    height:100vh;
+    background:#3b1f10;
+    color:white;
+    padding:20px 14px;
+    z-index:1000;
+}
+
+.brand{
+    padding:5px 8px 25px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.brand-name{
+    font-size:22px;
+    font-weight:bold;
+    color:#e6b23c;
+    letter-spacing:1px;
+}
+
+.brand-subtitle{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:1px;
+    color:#cbb9aa;
+    margin-top:3px;
+}
+
+.menu-title{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    color:#927e70;
+    letter-spacing:1.5px;
+    margin:22px 8px 8px;
+    text-transform:uppercase;
+}
+
+.menu-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    margin:4px 0;
+    border-radius:8px;
+    color:#d7c9be;
+    text-decoration:none;
+    font-family:Arial,sans-serif;
+    font-size:13px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.menu-item:hover{
+    background:#4b2a19;
+    color:white;
+}
+
+.menu-item.active{
+    background:#d69b20;
+    color:white;
+    font-weight:bold;
+}
+
+.menu-icon{
+    width:20px;
+    text-align:center;
+    font-size:15px;
+}
+.profile{
+    position:absolute;
+    bottom:15px;
+    left:14px;
+    right:14px;
+    background:#4a2918;
+    border-radius:8px;
+    padding:12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.profile-circle{
+    width:30px;
+    height:30px;
+    background:#d9a72e;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+    font-weight:bold;
+}
+
+.profile-info{
+    flex:1;
+}
+
+.profile-name{
+    font-family:Arial,sans-serif;
+    font-size:12px;
+    color:white;
+}
+
+.profile-role{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    color:#bda99b;
+    margin-top:2px;
+}
+
+.logout{
+    color:#bda99b;
+    cursor:pointer;
+}
+.main{
+    margin-left:220px;
+    padding:28px 30px;
+    min-height:100vh;
+}
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:24px;
+}
+
+.header h1{
+    font-size:27px;
+    font-weight:bold;
+    color:#3d2a1e;
+}
+
+.header p{
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    color:#9a8879;
+    margin-top:4px;
+}
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:20px;
+}
+
+.summary-card{
+    background:white;
+    border:1px solid #eadfce;
+    border-radius:11px;
+    padding:18px;
+    box-shadow:0 3px 10px rgba(75,48,25,.05);
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.card-title{
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    color:#8d7a6c;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.card-icon{
+    width:32px;
+    height:32px;
+    border-radius:8px;
+    background:#f5e8cf;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:16px;
+}
+
+.card-value{
+    margin-top:10px;
+    font-size:23px;
+    font-weight:bold;
+    color:#3b2a1e;
+}
+.analytics-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+}
+.panel{
+    background:white;
+    border:1px solid #eadfce;
+    border-radius:11px;
+    box-shadow:0 3px 10px rgba(75,48,25,.05);
+    overflow:hidden;
+}
+
+.panel-header{
+    padding:17px;
+    border-bottom:1px solid #eee4d7;
+}
+
+.panel-header h2{
+    font-size:16px;
+    color:#3c2b20;
+}
+
+.panel-header p{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    color:#9a897a;
+    margin-top:4px;
+}
+.chart-container{
+    padding:18px;
+    height:300px;
+    display:flex;
+    align-items:flex-end;
+}
+
+.chart{
+    width:100%;
+    height:240px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-around;
+    gap:12px;
+    border-bottom:1px solid #d8cabb;
+    padding:0 10px;
+}
+
+.bar-wrapper{
+    height:100%;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    min-width:30px;
+}
+
+.bar{
+    width:70%;
+    max-width:55px;
+    background:#d69b20;
+    border-radius:6px 6px 0 0;
+    min-height:3px;
+    transition:.3s;
+}
+
+.bar:hover{
+    background:#b77e0e;
+}
+
+.bar-label{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    color:#8d7a6c;
+    margin-top:7px;
+    text-align:center;
+}
+
+.bar-value{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    color:#5d493b;
+    margin-bottom:4px;
+}
+
+.payment-content{
+    padding:20px;
+}
+
+.payment-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.payment-info{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.payment-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+}
+
+.paid-dot{
+    background:#4b9b70;
+}
+
+.pending-dot{
+    background:#d69b20;
+}
+
+.payment-name{
+    font-family:Arial,sans-serif;
+    font-size:11px;
+    color:#5d493b;
+}
+
+.payment-value{
+    font-family:Arial,sans-serif;
+    font-size:12px;
+    font-weight:bold;
+    color:#3b2a1e;
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    background:#eee4d7;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:7px;
+}
+
+.progress-paid{
+    height:100%;
+    background:#4b9b70;
+    width:0%;
+}
+
+.progress-pending{
+    height:100%;
+    background:#d69b20;
+    width:0%;
+}
+
+.table-panel{
+    margin-bottom:20px;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+.analytics-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.analytics-table th{
+    background:#f5e8cf;
+    padding:10px 13px;
+    text-align:left;
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    color:#8b7257;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.analytics-table td{
+    padding:11px 13px;
+    border-bottom:1px solid #eee4d7;
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    color:#4d4037;
+}
+
+.analytics-table tr:last-child td{
+    border-bottom:none;
+}
+
+.rank{
+    width:25px;
+    height:25px;
+    background:#f5e8cf;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#8b7257;
+}
+
+.amount{
+    font-weight:bold;
+    color:#3b2a1e;
+}
+
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#9a897a;
+    font-family:Arial,sans-serif;
+    font-size:11px;
+}
+@media(max-width:1100px){
+
+    .summary-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .analytics-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:750px){
+
+    .sidebar{
+        width:70px;
+    }
+
+    .brand-name,
+    .brand-subtitle,
+    .menu-title,
+    .menu-text,
+    .profile-info{
+        display:none;
+    }
+
+    .brand{
+        text-align:center;
+    }
+
+    .menu-item{
+        justify-content:center;
+    }
+
+    .profile{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:70px;
+    }
+
+    .summary-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-name">
+            🥛 DairyBOOK
+        </div>
+
+        <div class="brand-subtitle">
+            DAIRY MANAGEMENT
+        </div>
+
+    </div>
+
+
+    <div class="menu-title">
+        Main
+    </div>
+
+    <a class="menu-item" href="/">
+        <span class="menu-icon">📊</span>
+        <span class="menu-text">Dashboard</span>
+    </a>
+
+
+    <div class="menu-title">
+        Operations
+    </div>
+
+    <a class="menu-item" href="/customers">
+        <span class="menu-icon">👥</span>
+        <span class="menu-text">Customers</span>
+    </a>
+
+    <a class="menu-item" href="/products">
+        <span class="menu-icon">🥛</span>
+        <span class="menu-text">Products</span>
+    </a>
+
+    <a class="menu-item" href="/inventory">
+        <span class="menu-icon">📦</span>
+        <span class="menu-text">Inventory</span>
+    </a>
+
+    <a class="menu-item" href="/billing">
+        <span class="menu-icon">🧾</span>
+        <span class="menu-text">Billing</span>
+    </a>
+
+
+    <div class="menu-title">
+        Analytics
+    </div>
+
+    <a class="menu-item active" href="/analytics">
+        <span class="menu-icon">📈</span>
+        <span class="menu-text">Analytics</span>
+    </a>
+
+    <a class="menu-item" href="/transactions">
+        <span class="menu-icon">💰</span>
+        <span class="menu-text">Transactions</span>
+    </a>
+
+
+    <div class="profile">
+
+        <div class="profile-circle">
+            A
+        </div>
+
+        <div class="profile-info">
+
+            <div class="profile-name">
+                Admin
+            </div>
+
+            <div class="profile-role">
+                Shop Owner
+            </div>
+
+        </div>
+
+        <div class="logout">
+            ⏻
+        </div>
+
+    </div>
+
+</aside>
+
+<main class="main">
+  <div class="header">
+
+        <div>
+
+            <h1>
+                Analytics
+            </h1>
+
+            <p>
+                Analyze your dairy business performance and sales insights.
+            </p>
+
+        </div>
+
+    </div>
+    
+<div class="panel table-panel">
+    <div class="panel-header">
+        <h2>🥛 Milk Demand Prediction</h2>
+        <p>Machine Learning • Random Forest Regression</p>
+    </div>
+
+    <div class="payment-content">
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <div class="card-title">Yesterday's Sales</div>
+                <div class="card-value" id="yesterdayMilk">
+                    Loading...
+                </div>
+                <p>Litres</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-title">Today's Sales</div>
+                <div class="card-value" id="todayMilk">
+                    Loading...
+                </div>
+                <p>Litres</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-title">Predicted Demand</div>
+                <div class="card-value" id="predictedMilk">
+                    Loading...
+                </div>
+                <p id="predictionDate">Litres</p>
+            </div>
+
+        </div>
+
+        <p id="predictionMessage">
+            Loading prediction...
+        </p>
+    </div>
+</div>
+    <div class="summary-grid">
+        <div class="summary-card">
+
+            <div class="card-top">
+
+                <div class="card-title">
+                    Total Revenue
+                </div>
+
+                <div class="card-icon">
+                    💰
+                </div>
+
+            </div>
+
+            <div class="card-value" id="totalRevenue">
+                ₹0
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="card-top">
+
+                <div class="card-title">
+                    Total Invoices
+                </div>
+
+                <div class="card-icon">
+                    🧾
+                </div>
+
+            </div>
+
+            <div class="card-value" id="totalInvoices">
+                0
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="card-top">
+
+                <div class="card-title">
+                    Customers
+                </div>
+
+                <div class="card-icon">
+                    👥
+                </div>
+
+            </div>
+
+            <div class="card-value" id="totalCustomers">
+                0
+            </div>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <div class="card-top">
+
+                <div class="card-title">
+                    Products
+                </div>
+
+                <div class="card-icon">
+                    🥛
+                </div>
+
+            </div>
+
+            <div class="card-value" id="totalProducts">
+                0
+            </div>
+
+        </div>
+
+
+    </div>
+    <div class="analytics-grid">
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Weekly Sales
+                </h2>
+
+                <p>
+                    Revenue generated month-wise
+                </p>
+
+            </div>
+
+            <div class="chart-container">
+
+                <div class="chart" id="monthlyChart">
+
+                    <div class="empty">
+                        Loading sales data...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Payment Overview
+                </h2>
+
+                <p>
+                    Paid and pending invoice summary
+                </p>
+
+            </div>
+
+
+            <div class="payment-content">
+
+
+                <div class="payment-row">
+
+                    <div class="payment-info">
+
+                        <div class="payment-dot paid-dot"></div>
+
+                        <div class="payment-name">
+                            Paid Revenue
+                        </div>
+
+                    </div>
+
+                    <div class="payment-value" id="paidRevenue">
+                        ₹0
+                    </div>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="progress-paid"
+                        id="paidProgress">
+                    </div>
+
+                </div>
+
+
+                <br>
+
+
+                <div class="payment-row">
+
+                    <div class="payment-info">
+
+                        <div class="payment-dot pending-dot"></div>
+
+                        <div class="payment-name">
+                            Pending Revenue
+                        </div>
+
+                    </div>
+
+                    <div class="payment-value" id="pendingRevenue">
+                        ₹0
+                    </div>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div
+                        class="progress-pending"
+                        id="pendingProgress">
+                    </div>
+
+                </div>
+
+
+                <br>
+
+
+                <div class="payment-row">
+
+                    <div class="payment-info">
+
+                        <div class="payment-name">
+                            Paid Invoices
+                        </div>
+
+                    </div>
+
+                    <div class="payment-value" id="paidCount">
+                        0
+                    </div>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <div class="payment-info">
+
+                        <div class="payment-name">
+                            Pending Invoices
+                        </div>
+
+                    </div>
+
+                    <div class="payment-value" id="pendingCount">
+                        0
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+</main>
+<script>
+
+function formatCurrency(value){
+
+    return "₹" + Number(value || 0).toLocaleString(
+        "en-IN",
+        {
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        }
+    );
+
+}
+
+async function loadMilkDemandPrediction() {
+    try {
+        const response = await fetch(
+            "/api/milk-demand-prediction"
+        );
+
+        const data = await response.json();
+
+        document.getElementById("yesterdayMilk").innerText =
+            data.yesterday_sales_litres != null
+                ? data.yesterday_sales_litres + " L"
+                : "--";
+
+        document.getElementById("todayMilk").innerText =
+            data.today_sales_litres != null
+                ? data.today_sales_litres + " L"
+                : "--";
+
+        document.getElementById("predictedMilk").innerText =
+            data.predicted_demand_litres != null
+                ? data.predicted_demand_litres + " L"
+                : "--";
+
+        document.getElementById("predictionDate").innerText =
+            data.prediction_for
+                ? "For " + data.prediction_for
+                : "More historical data required";
+
+        document.getElementById("predictionMessage").innerText =
+            data.message || "Prediction unavailable.";
+
+    } catch (error) {
+        console.error("Prediction error:", error);
+
+        document.getElementById("predictionMessage").innerText =
+            "Unable to load milk demand prediction.";
+    }
+}
+
+async function loadAnalytics(){
+
+    try{
+
+        const response = await fetch("/api/analytics");
+
+        const data = await response.json();
+
+
+        if(!data.summary){
+
+            alert("Unable to load analytics.");
+
+            return;
+
+        }
+
+        document.getElementById("totalRevenue").innerText =
+            formatCurrency(data.summary.total_revenue);
+
+
+        document.getElementById("totalInvoices").innerText =
+            data.summary.total_invoices;
+
+
+        document.getElementById("totalCustomers").innerText =
+            data.summary.total_customers;
+
+
+        document.getElementById("totalProducts").innerText =
+            data.summary.total_products;
+
+
+        document.getElementById("paidRevenue").innerText =
+            formatCurrency(data.summary.paid_revenue);
+
+
+        document.getElementById("pendingRevenue").innerText =
+            formatCurrency(data.summary.pending_revenue);
+
+
+        document.getElementById("paidCount").innerText =
+            data.summary.paid_count;
+
+
+        document.getElementById("pendingCount").innerText =
+            data.summary.pending_count;
+
+
+
+        const totalRevenue =
+            Number(data.summary.total_revenue || 0);
+
+
+        const paidRevenue =
+            Number(data.summary.paid_revenue || 0);
+
+
+        const pendingRevenue =
+            Number(data.summary.pending_revenue || 0);
+
+
+        let paidPercent = 0;
+        let pendingPercent = 0;
+
+
+        if(totalRevenue > 0){
+
+            paidPercent =
+                (paidRevenue / totalRevenue) * 100;
+
+            pendingPercent =
+                (pendingRevenue / totalRevenue) * 100;
+
+        }
+
+
+        document.getElementById("paidProgress").style.width =
+            paidPercent + "%";
+
+
+        document.getElementById("pendingProgress").style.width =
+            pendingPercent + "%";
+
+
+        renderWeeklyChart(
+            data.weekly_sales || []
+        );
+
+        renderProductSales(
+            data.product_sales || []
+        );
+
+        renderCustomerSales(
+            data.customer_sales || []
+        );
+
+
+    }
+
+    catch(error){
+
+        console.error(
+            "Analytics loading error:",
+            error
+        );
+
+    }
+
+}
+
+function renderWeeklyChart(data){
+
+    const chart =
+        document.getElementById("monthlyChart");
+
+    if(!data.length){
+
+        chart.innerHTML = `
+            <div class="empty">
+                No weekly sales data available.
+            </div>
+        `;
+
+        return;
+    }
+
+    chart.innerHTML = "";
+
+    let maxSales = Math.max(
+        ...data.map(item =>
+            Number(item.sales || 0)
+        )
+    );
+
+    if(maxSales === 0){
+        maxSales = 1;
+    }
+
+    data.forEach(item => {
+
+        const wrapper =
+            document.createElement("div");
+
+        wrapper.className = "bar-wrapper";
+
+        const value =
+            Number(item.sales || 0);
+
+        const height =
+            Math.max(
+                3,
+                (value / maxSales) * 190
+            );
+
+        const week =
+            item.week || "";
+
+        wrapper.innerHTML = `
+
+            <div class="bar-value">
+                ₹${Math.round(value).toLocaleString("en-IN")}
+            </div>
+
+            <div
+                class="bar"
+                style="height:${height}px"
+                title="${formatCurrency(value)}"
+            >
+            </div>
+
+            <div class="bar-label">
+                ${week}
+            </div>
+
+        `;
+
+        chart.appendChild(wrapper);
+
+    });
+
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        loadAnalytics();
+        loadMilkDemandPrediction();
+
+    }
+);
+
+</script>
+</body>
+</html>

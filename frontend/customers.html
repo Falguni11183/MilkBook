@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DairyBook - Customers</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: #f8f4ec;
+            color: #3b2a1e;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 100vh;
+            background: #3b1f10;
+            color: white;
+            padding: 20px 14px;
+        }
+
+        .brand {
+            padding: 5px 8px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e6b23c;
+        }
+
+        .brand-subtitle {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #cbb9aa;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #927e70;
+            letter-spacing: 1.5px;
+            margin: 22px 8px 8px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            margin: 4px 0;
+            border-radius: 8px;
+            color: #d7c9be;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: #d69b20;
+            color: white;
+        }
+        .main {
+            margin-left: 220px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            font-family: Arial, sans-serif;
+            color: #918174;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+        .add-btn {
+            background: #d49b25;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 18px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .add-btn:hover {
+            background: #b98217;
+        }
+        .form-box {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 11px;
+            padding: 22px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .form-box.show {
+            display: block;
+        }
+
+        .form-box h2 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            font-weight: bold;
+            color: #6f5e50;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ded1c2;
+            border-radius: 6px;
+            outline: none;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #d49b25;
+        }
+
+        .form-actions {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .save-btn {
+            background: #3b1f10;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #eee5d9;
+            color: #49372b;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        .search-box {
+            background: white;
+            padding: 15px;
+            border: 1px solid #eadfce;
+            border-radius: 11px 11px 0 0;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ded1c2;
+            border-radius: 6px;
+            outline: none;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        .table-box {
+            background: white;
+            border: 1px solid #eadfce;
+            border-top: none;
+            border-radius: 0 0 11px 11px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f5e8cf;
+            padding: 12px;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            font-size: 9px;
+            color: #806b55;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #eee4d7;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        .customer-name {
+            font-weight: bold;
+            color: #4b3425;
+        }
+
+        .active-status {
+            background: #d7f5e6;
+            color: #248153;
+            padding: 4px 9px;
+            border-radius: 15px;
+            font-size: 8px;
+        }
+
+        .delete-btn {
+            background: #fbe0df;
+            color: #c43e3e;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 9px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #9a897a;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        @media(max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+            }
+
+            .brand-name,
+            .brand-subtitle,
+            .menu-title {
+                display: none;
+            }
+
+            .menu-item span:last-child {
+                display: none;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-name">
+                🥛 DAIRYBOOK
+            </div>
+
+            <div class="brand-subtitle">
+                DAIRY MANAGEMENT
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+        <a href="/index" class="menu-item">
+            <span>📊</span>
+            <span>Dashboard</span>
+        </a>
+
+
+        <div class="menu-title">
+            OPERATIONS
+        </div>
+
+        <a href="/customers" class="menu-item active">
+            <span>👥</span>
+            <span>Customers</span>
+        </a>
+
+        <a href="/products" class="menu-item">
+            <span>🥛</span>
+            <span>Products</span>
+        </a>
+
+        <a href="/inventory" class="menu-item">
+            <span>📦</span>
+            <span>Inventory</span>
+        </a>
+
+        <a href="/billing" class="menu-item">
+            <span>🧾</span>
+            <span>Billing</span>
+        </a>
+
+
+        <div class="menu-title">
+            ANALYTICS
+        </div>
+
+        <a href="/analytics" class="menu-item">
+            <span>📈</span>
+            <span>Analytics</span>
+        </a>
+
+        <a href="/transactions" class="menu-item">
+            <span>💰</span>
+            <span>Transactions</span>
+        </a>
+
+    </aside>
+    <main class="main">
+        <div class="header">
+
+            <div>
+
+                <h1>Customers</h1>
+
+                <p>
+                    Manage your dairy customers and their records.
+                </p>
+
+            </div>
+
+            <button class="add-btn" onclick="showForm()">
+                + Add Customer
+            </button>
+
+        </div>
+        <div class="form-box" id="customerForm">
+
+            <h2>
+                Add New Customer
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Customer Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter customer name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Mobile Number *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="mobile"
+                        placeholder="Enter mobile number"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Customer Type
+                    </label>
+
+                    <select id="customerType">
+
+                        <option>
+                            Regular
+                        </option>
+
+                        <option>
+                            Wholesale
+                        </option>
+
+                        <option>
+                            Hotel / Restaurant
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        id="address"
+                        placeholder="Enter address"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Dairy Preference
+                    </label>
+
+                    <select id="milkPreference">
+
+    <option value="Fresh Milk">
+        Fresh Milk
+    </option>
+
+    <option value="Toned Milk">
+        Toned Milk
+    </option>
+
+    <option value="Full Cream Milk">
+        Full Cream Milk
+    </option>
+
+    <option value="Double Toned Milk">
+        Double Toned Milk
+    </option>
+
+    <option value="Cow Milk">
+        Cow Milk
+    </option>
+
+    <option value="Buffalo Milk">
+        Buffalo Milk
+    </option>
+
+    <option value="A2 Milk">
+        A2 Milk
+    </option>
+
+    <option value="Curd">
+        Curd
+    </option>
+
+    <option value="Buttermilk">
+        Buttermilk
+    </option>
+
+    <option value="Paneer">
+        Paneer
+    </option>
+
+    <option value="Butter">
+        Butter
+    </option>
+
+    <option value="Ghee">
+        Ghee
+    </option>
+
+    <option value="Cheese">
+        Cheese
+    </option>
+
+    <option value="Milk Powder">
+        Milk Powder
+    </option>
+
+    <option value="Flavoured Milk">
+        Flavoured Milk
+    </option>
+
+    <option value="Cream">
+        Cream
+    </option>
+
+    <option value="Other">
+        Other
+    </option>
+
+</select>
+                </div>
+
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    class="save-btn"
+                    onclick="saveCustomer()"
+                >
+                    Save Customer
+                </button>
+
+                <button
+                    class="cancel-btn"
+                    onclick="hideForm()"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search customer by name or mobile..."
+                onkeyup="searchCustomers()"
+            >
+
+        </div>
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Mobile
+                        </th>
+
+                        <th>
+                            Type
+                        </th>
+
+                        <th>
+                            Milk Preference
+                        </th>
+
+                        <th>
+                            Address
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="customerTable">
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="empty"
+                        >
+                            Loading customers...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </main>
+    <script>
+        function showForm() {
+
+            document
+                .getElementById("customerForm")
+                .classList.add("show");
+
+        }
+        function hideForm() {
+
+            document
+                .getElementById("customerForm")
+                .classList.remove("show");
+
+        }
+        async function saveCustomer() {
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const mobile =
+                document.getElementById("mobile").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const customerType =
+                document.getElementById("customerType").value;
+
+            const address =
+                document.getElementById("address").value.trim();
+
+            const milkPreference =
+                document.getElementById("milkPreference").value;
+
+
+            if (!name || !mobile) {
+
+                alert("Please enter customer name and mobile number.");
+
+                return;
+
+            }
+
+
+            const customer = {
+
+                name: name,
+
+                mobile: mobile,
+
+                email: email,
+
+                customer_type: customerType,
+
+                address: address,
+
+                milk_preference: milkPreference
+
+            };
+
+
+            try {
+
+                const response = await fetch(
+                    "/api/customers",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(customer)
+                    }
+                );
+
+
+                const result = await response.json();
+
+
+                if (result.success) {
+
+                    alert("Customer added successfully!");
+
+                    clearForm();
+
+                    hideForm();
+
+                    loadCustomers();
+
+                } else {
+
+                    alert(result.message);
+
+                }
+
+
+            } catch (error) {
+
+                alert("Unable to connect to server.");
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        /* LOAD CUSTOMERS */
+
+        async function loadCustomers() {
+
+            try {
+
+                const response =
+                    await fetch("/api/customers");
+
+                const customers =
+                    await response.json();
+
+
+                displayCustomers(customers);
+
+
+            } catch (error) {
+
+                console.error(error);
+
+            }
+
+        }
+        function displayCustomers(customers) {
+
+            const table =
+                document.getElementById("customerTable");
+
+
+            if (customers.length === 0) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No customers found.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+
+            table.innerHTML = "";
+
+
+            customers.forEach(customer => {
+
+                const row = document.createElement("tr");
+
+
+                row.innerHTML = `
+
+                    <td class="customer-name">
+                        ${customer.name}
+                    </td>
+
+                    <td>
+                        ${customer.mobile}
+                    </td>
+
+                    <td>
+                        ${customer.customer_type}
+                    </td>
+
+                    <td>
+                        ${customer.milk_preference}
+                    </td>
+
+                    <td>
+                        ${customer.address || "-"}
+                    </td>
+
+                    <td>
+                        <span class="active-status">
+                            Active
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteCustomer('${customer._id}')"
+                        >
+                            Delete
+                        </button>
+
+                    </td>
+
+                `;
+
+
+                table.appendChild(row);
+
+            });
+
+        }
+        async function deleteCustomer(id) {
+
+            if (!confirm("Delete this customer?")) {
+                return;
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/customers/" + id,
+                        {
+                            method: "DELETE"
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    loadCustomers();
+
+                } else {
+
+                    alert(result.message);
+
+                }
+
+
+            } catch (error) {
+
+                alert("Unable to delete customer.");
+
+            }
+
+        }
+        async function searchCustomers() {
+
+            const search =
+                document
+                    .getElementById("search")
+                    .value
+                    .toLowerCase();
+
+
+            const response =
+                await fetch("/api/customers");
+
+            const customers =
+                await response.json();
+
+
+            const filtered =
+                customers.filter(customer =>
+
+                    customer.name
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    customer.mobile
+                        .includes(search)
+
+                );
+
+
+            displayCustomers(filtered);
+
+        }
+
+        function clearForm() {
+
+            document.getElementById("name").value = "";
+
+            document.getElementById("mobile").value = "";
+
+            document.getElementById("email").value = "";
+
+            document.getElementById("address").value = "";
+
+        }
+        loadCustomers();
+
+    </script>
+</body>
+</html>

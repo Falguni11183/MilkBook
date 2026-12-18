@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DairyBook | Milk Prediction System</title>
+
+    <style>
+        :root {
+            --brown: #432719;
+            --brown-light: #74503a;
+            --gold: #c69551;
+            --cream: #f8f5ef;
+            --white: #ffffff;
+            --text: #6c6259;
+            --border: #e8e0d6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--cream);
+            color: var(--brown);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+       .navbar {
+            min-height: 78px;
+            padding: 14px 7%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo small {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1.6px;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .hero {
+            min-height: 470px;
+            padding: 65px 7%;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--brown-light);
+            background: #efe5d5;
+            padding: 8px 13px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 4.2vw, 57px);
+            line-height: 1.13;
+            letter-spacing: -1.6px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 470px;
+            margin-bottom: 28px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            padding: 13px 24px;
+            background: var(--brown);
+            color: var(--white);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: var(--brown-light);
+        }
+         .hero-image {
+            width: 100%;
+            height: 355px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #e8dece;
+        }
+
+        .hero-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .about-section {
+            margin: 0 7% 55px;
+            padding: 34px;
+            background: #eee4d5;
+            border-radius: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .about-section h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .about-section p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+        footer {
+            padding: 23px 7%;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            color: var(--text);
+            text-align: center;
+            font-size: 12px;
+        }
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 14px;
+            }
+
+            .hero {
+                gap: 28px;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-image {
+                height: 240px;
+            }
+
+            .about-section {
+                margin: 0 5% 35px;
+                padding: 24px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .about-section h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            Dairy<span>Book</span>
+            <small>MILK PREDICTION SYSTEM</small>
+        </a>
+        <nav class="nav-links" id="navLinks">
+            <a href="/">Home</a>
+            <a href="/customer/login">Customer Login</a>
+            <a href="/customer/register">customer Register</a>
+             <a href="/admin-login" class="login-btn">Admin Login</a>
+        </nav>
+
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>
+                    Welcome to<br>
+                    Dairy<span>Book</span>
+                </h1>
+                <p>
+                    Manage your dairy operations efficiently with DairyBook.
+                    Maintain customer records, create invoices, track
+                    transactions and review your business performance
+                    through one convenient platform.
+                </p>
+
+                <a href="/customer/login" class="primary-btn">
+                    Get Started →
+                </a>
+
+            </div>
+
+           <div class="hero-image">
+    <img src="https://gimgs.net/adobestock/1544510564.jpg" alt="Dairy Products">
+</div>
+
+        </section>
+        <section class="about-section">
+
+            <div>
+                <h2>Simple Dairy Management</h2>
+
+                <p>
+                    Keep your daily operations organised with DairyBook.
+                    Manage sales, maintain records and make informed
+                    decisions for your dairy business.
+                </p>
+            </div>
+
+            
+        </section>
+
+    </main>
+    <footer>
+        © 2026 DairyBook |Milk Prediction System    
+    </footer>   
+</body>
+</html>
